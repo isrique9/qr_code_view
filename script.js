@@ -64,4 +64,4 @@ document.addEventListener('DOMContentLoaded', function() {
             window.open(pdfPath, '_blank');
         });
     });
-});g
+});
