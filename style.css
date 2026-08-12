@@ -1,0 +1,299 @@
+/* Reset e base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    min-height: 100vh;
+    background: #f7f8fa;
+    display: flex;
+    align-items: center;
+    padding: 1rem 0;
+}
+
+.container {
+    max-width: 1200px;
+}
+
+/* Cabeçalho */
+.header-section .drop-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    background: #e9ecf0;
+    border-radius: 50%;
+    color: #2c3e50;
+    font-size: 2rem;
+    transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.header-section .drop-icon:hover {
+    transform: scale(1.04);
+    background: #dde3e9;
+    color: #1a5276;
+    box-shadow: 0 4px 12px rgba(26, 82, 118, 0.08);
+}
+
+.header-section h1 {
+    color: #1e2a36;
+    letter-spacing: -0.3px;
+    font-weight: 600;
+}
+
+.header-section .divider {
+    width: 48px;
+    height: 3px;
+    background: linear-gradient(90deg, #7a9bcb, #8bb5a8);
+    border-radius: 2px;
+    margin-top: 0.75rem;
+}
+
+/* Cards – agora sem cursor:pointer */
+.document-card {
+    border: none;
+    border-radius: 20px;
+    background: #ffffff;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    overflow: hidden;
+    border: 1px solid #eaeef2;
+    /* removido cursor: pointer */
+}
+
+.document-card:hover {
+    transform: translateY(-4px); /* um pouco mais sutil */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+    border-color: #d0dce6;
+}
+
+.document-card .card-body {
+    padding: 1.75rem 1.25rem;
+}
+
+/* Ícone com círculo de fundo */
+.icon-circle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: #edf0f4;
+    color: #2c3e50;
+    font-size: 1.8rem;
+    transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.document-card:hover .icon-circle {
+    transform: scale(1.04);
+    background: #e2e9f0;
+    color: #1a5276;
+}
+
+/* Cores específicas por documento – mantido igual */
+.document-card[data-pdf*="PGR"]:hover .icon-circle {
+    color: #1a6e5c;
+    background: #e2eee9;
+}
+.document-card[data-pdf*="PGR"]:hover .download-badge {
+    background: #e2eee9 !important;
+    color: #1a6e5c !important;
+    border-color: #b8d0c7;
+}
+
+.document-card[data-pdf*="PCMSO"]:hover .icon-circle {
+    color: #b03a2e;
+    background: #f2e2e0;
+}
+.document-card[data-pdf*="PCMSO"]:hover .download-badge {
+    background: #f2e2e0 !important;
+    color: #b03a2e !important;
+    border-color: #dcc0bc;
+}
+
+.document-card[data-pdf*="PAE"]:hover .icon-circle {
+    color: #b9770e;
+    background: #f2ede2;
+}
+.document-card[data-pdf*="PAE"]:hover .download-badge {
+    background: #f2ede2 !important;
+    color: #b9770e !important;
+    border-color: #e0d5b8;
+}
+
+.document-card[data-pdf*="LTCAT"]:hover .icon-circle {
+    color: #1a4d7a;
+    background: #dde8f2;
+}
+.document-card[data-pdf*="LTCAT"]:hover .download-badge {
+    background: #dde8f2 !important;
+    color: #1a4d7a !important;
+    border-color: #b8cde0;
+}
+
+/* Títulos e textos */
+.document-card .card-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #1e2a36;
+    margin-bottom: 0.25rem;
+}
+
+.document-card .card-text {
+    font-size: 0.8rem;
+    color: #5a6b7a;
+    line-height: 1.4;
+    margin-bottom: 1rem;
+}
+
+/* Badge de download – com cursor pointer agora */
+.download-badge {
+    font-weight: 500;
+    padding: 0.4rem 1.2rem;
+    border-radius: 30px;
+    font-size: 0.75rem;
+    letter-spacing: 0.2px;
+    background: #edf0f4 !important;
+    color: #2c3e50 !important;
+    transition: background 0.2s ease, transform 0.2s ease, color 0.2s ease;
+    border: 1px solid #dce1e8;
+    cursor: pointer; /* adicionado */
+}
+
+.download-badge:hover {
+    transform: scale(1.04);
+}
+
+/* Badge de visualizar – cursor pointer */
+.view-badge {
+    font-weight: 500;
+    padding: 0.4rem 1.2rem;
+    border-radius: 30px;
+    font-size: 0.75rem;
+    letter-spacing: 0.2px;
+    background: #f8f9fa !important;
+    color: #495057 !important;
+    border: 1px solid #dee2e6;
+    transition: background 0.2s ease, transform 0.2s ease;
+    cursor: pointer; /* adicionado */
+}
+
+.view-badge:hover {
+    background: #e9ecef !important;
+    transform: scale(1.04);
+}
+
+/* Container de ações */
+.card-actions {
+    margin-top: 0.5rem;
+}
+
+/* Responsivo – mantido igual */
+@media (max-width: 576px) {
+    .header-section .drop-icon {
+        width: 52px;
+        height: 52px;
+        font-size: 1.6rem;
+    }
+    .header-section h1 {
+        font-size: 1.6rem;
+    }
+    .document-card .card-body {
+        padding: 1.2rem 0.8rem;
+    }
+    .icon-circle {
+        width: 52px;
+        height: 52px;
+        font-size: 1.4rem;
+    }
+    .document-card .card-title {
+        font-size: 0.95rem;
+    }
+    .document-card .card-text {
+        font-size: 0.7rem;
+    }
+    .download-badge,
+    .view-badge {
+        font-size: 0.65rem;
+        padding: 0.3rem 0.9rem;
+    }
+}
+
+@media (min-width: 577px) and (max-width: 768px) {
+    .document-card .card-body {
+        padding: 1.5rem 1rem;
+    }
+}
+
+/* Tela muito pequena (≤ 320px) – força coluna única */
+@media (max-width: 320px) {
+    .container {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+    
+    .row > [class*="col-"] {
+        flex: 0 0 100% !important;
+        max-width: 100% !important;
+        width: 100% !important;
+    }
+
+    .document-card .card-body {
+        padding: 1.2rem 1rem;
+    }
+
+    .icon-circle {
+        width: 56px;
+        height: 56px;
+        font-size: 1.5rem;
+    }
+
+    .document-card .card-title {
+        font-size: 1rem;
+    }
+
+    .document-card .card-text {
+        font-size: 0.75rem;
+    }
+
+    .download-badge,
+    .view-badge {
+        font-size: 0.7rem;
+        padding: 0.35rem 1rem;
+    }
+}
+
+/* Animação de entrada suave */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.document-card {
+    animation: fadeUp 0.5s ease both;
+}
+
+.document-card:nth-child(1) {
+    animation-delay: 0.05s;
+}
+.document-card:nth-child(2) {
+    animation-delay: 0.10s;
+}
+.document-card:nth-child(3) {
+    animation-delay: 0.15s;
+}
+.document-card:nth-child(4) {
+    animation-delay: 0.20s;
+}
